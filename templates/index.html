@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>California House Price Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4776e6, #8e54e9);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 35px;
+        }
+
+        .form-container h2 {
+            color: #243b55;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dcdfe6;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #4776e6;
+            box-shadow: 0 0 5px rgba(71,118,230,0.3);
+        }
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4776e6, #8e54e9);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(71,118,230,0.3);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f8f0;
+            border-left: 5px solid #27ae60;
+            border-radius: 8px;
+            text-align: center;
+            color: #186a3b;
+        }
+
+        .result h3 {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 18px;
+            background: #f5f6fa;
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🏡 California House Price Prediction</h1>
+        <p>Machine Learning Based House Price Estimation</p>
+    </div>
+
+    <div class="form-container">
+
+        <h2>Enter House Details</h2>
+
+        <form action="/predict" method="GET">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Median Income (MedInc)</label>
+                    <input type="number" step="any" name="MedInc"
+                           placeholder="Example: 8.3" required>
+                </div>
+
+                <div class="form-group">
+                    <label>House Age (HouseAge)</label>
+                    <input type="number" step="any" name="HouseAge"
+                           placeholder="Example: 25" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Average Rooms (AveRooms)</label>
+                    <input type="number" step="any" name="AveRooms"
+                           placeholder="Example: 6" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Average Bedrooms (AveBedrms)</label>
+                    <input type="number" step="any" name="AveBedrms"
+                           placeholder="Example: 1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Population</label>
+                    <input type="number" step="any" name="Population"
+                           placeholder="Example: 500" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Average Occupancy (AveOccup)</label>
+                    <input type="number" step="any" name="AveOccup"
+                           placeholder="Example: 3" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Latitude</label>
+                    <input type="number" step="any" name="Latitude"
+                           placeholder="Example: 37.8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Longitude</label>
+                    <input type="number" step="any" name="Longitude"
+                           placeholder="Example: -122.4" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                🔍 Predict House Price
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+        California Housing Price Prediction | Powered by Flask & Machine Learning
+    </div>
+
+</div>
+
+</body>
+</html>
